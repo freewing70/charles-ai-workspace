@@ -1,5 +1,35 @@
 [
   {
+    "id": "antigravity-orchestrator-complete-guide-2026",
+    "title": "Antigravity Orchestrator 完整使用攻略：大腦與手腳雙模型自動分工，省下 70% Token 額度實戰指南",
+    "type": "tutorial",
+    "category": "Agent Engineering",
+    "summary": "還在用單一頂規模型硬幹所有寫扣與改版雜事，兩天就把額度燒光？本文完整解析 Antigravity 內建的 Orchestrator 雙模型編排器架構（Orchestrator Model 大腦規劃 × Executor Model 手腳執行），提供設定步驟圖解、4 套黃金模型配對表（Gemini 4 Carbon / Neon / Hydrogen）、高效率下指令心法與可複製實戰模板。",
+    "tags": [
+      "Antigravity",
+      "Orchestrator",
+      "Gemini 4",
+      "Gemini 4 Neon",
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon",
+      "Multi-Agent",
+      "Token優化",
+      "Vibe Coding"
+    ],
+    "tools": [
+      "Antigravity",
+      "Orchestrator",
+      "Gemini 4 Neon",
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon"
+    ],
+    "created": "2026-12-03",
+    "updated": "2026-12-03",
+    "url": "/tutorials/antigravity-orchestrator-complete-guide-2026",
+    "cover": "/assets/covers/antigravity-orchestrator-complete-guide-2026.png",
+    "featured": true
+  },
+  {
     "id": "gemini-4-models-selection-guide-2026",
     "title": "Gemini 4 Carbon、Neon、Hydrogen 差別與怎麼選？含 Argon 遷移與 Low/High 省額度實戰表",
     "type": "tutorial",

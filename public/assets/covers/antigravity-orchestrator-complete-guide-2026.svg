@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="auto">
+  <defs>
+    <linearGradient id="cover-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0C1E35"/>
+    </linearGradient>
+
+    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1"/>
+    </pattern>
+
+    <radialGradient id="cyan-glow" cx="76%" cy="30%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="emerald-glow" cx="74%" cy="74%" r="44%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <marker id="arrow-down-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-up-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="500" fill="url(#cover-bg)"/>
+  <rect width="960" height="500" fill="url(#grid-pattern)"/>
+  <circle cx="740" cy="155" r="300" fill="url(#cyan-glow)"/>
+  <circle cx="720" cy="380" r="230" fill="url(#emerald-glow)"/>
+
+  <!-- Left Content Column -->
+  <g transform="translate(54, 58)">
+    <!-- Series Badge -->
+    <rect width="346" height="30" rx="15" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="1.5"/>
+    <circle cx="16" cy="15" r="5" fill="#38BDF8"/>
+    <text x="32" y="20" fill="#7DD3FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" letter-spacing="1.3">ANTIGRAVITY ORCHESTRATOR · 2026 GUIDE</text>
+
+    <!-- Main Title -->
+    <text y="84" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="33" font-weight="900" letter-spacing="-0.5">
+      Antigravity Orchestrator 完整攻略
+    </text>
+
+    <text y="126" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="800">
+      大腦規劃 × 手腳執行雙模型自動分工實戰
+    </text>
+
+    <!-- Description -->
+    <text y="176" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="400">
+      還在用單一頂規模型翻找 20 個檔案、改 3 行 CSS，兩天就把額度燒光？
+    </text>
+    <text y="202" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600">
+      完整拆解 Settings 設定、4 套 Gemini 4 黃金配對與省 70% Token 指令模板！
+    </text>
+
+    <!-- Key Takeaway Pills -->
+    <g transform="translate(0, 244)">
+      <rect width="170" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+      <text x="85" y="23" fill="#34D399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">⚡ 省下 70% Token 額度</text>
+
+      <rect x="182" width="166" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+      <text x="265" y="23" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">🧠 大腦 × 手腳閉環</text>
+
+      <rect x="360" width="160" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+      <text x="440" y="23" fill="#C084FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">📋 4 套黃金配對表</text>
+    </g>
+
+    <!-- Author & Domain Brand -->
+    <g transform="translate(0, 346)">
+      <line x1="0" y1="0" x2="508" y2="0" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <text y="28" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">
+        FREEWINGBIZ · CHARLES AI WORKSPACE | 2026 AGENT ENGINEERING
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Visual: Orchestrator Brain x Executor Hands Panel -->
+  <g transform="translate(598, 44)">
+    <rect width="314" height="412" rx="18" fill="rgba(15,23,42,0.9)" stroke="rgba(56,189,248,0.38)" stroke-width="1.5"/>
+    <rect width="314" height="8" rx="4" fill="#38BDF8"/>
+
+    <text x="157" y="34" fill="#94A3B8" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.4">ORCHESTRATOR BRAIN × HANDS</text>
+
+    <!-- Card 1: Orchestrator Model (Brain) -->
+    <g transform="translate(18, 52)">
+      <rect width="278" height="118" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.8"/>
+      <rect x="14" y="14" width="66" height="22" rx="6" fill="#0369A1"/>
+      <text x="47" y="29" fill="#F0F9FF" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">BRAIN</text>
+      <rect x="200" y="14" width="64" height="22" rx="11" fill="rgba(168,85,247,0.28)" stroke="#C084FC" stroke-width="1"/>
+      <text x="232" y="29" fill="#E9D5FF" font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle">20% 額度</text>
+
+      <text x="14" y="56" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="16" font-weight="900">Orchestrator Model</text>
+      <text x="14" y="77" fill="#7DD3FC" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Gemini 4 Neon / Carbon（大腦規劃）</text>
+      <text x="14" y="99" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="11">拆解 Spec · 劃定禁碰邊界 · 驗收審查</text>
+    </g>
+
+    <!-- Bidirectional Sync Arrows -->
+    <g transform="translate(18, 174)">
+      <line x1="92" y1="4" x2="92" y2="48" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrow-down-cyan)"/>
+      <rect x="14" y="14" width="70" height="22" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+      <text x="49" y="28.5" fill="#7DD3FC" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">派發原子單</text>
+
+      <line x1="186" y1="52" x2="186" y2="8" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrow-up-green)"/>
+      <rect x="194" y="14" width="70" height="22" rx="6" fill="#0F172A" stroke="#10B981" stroke-width="1"/>
+      <text x="229" y="28.5" fill="#6EE7B7" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">摘要與驗收</text>
+    </g>
+
+    <!-- Card 2: Executor Model (Hands) -->
+    <g transform="translate(18, 232)">
+      <rect width="278" height="118" rx="14" fill="rgba(16,185,129,0.12)" stroke="#10B981" stroke-width="1.8"/>
+      <rect x="14" y="14" width="66" height="22" rx="6" fill="#047857"/>
+      <text x="47" y="29" fill="#ECFDF5" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">HANDS</text>
+      <rect x="200" y="14" width="64" height="22" rx="11" fill="rgba(16,185,129,0.22)" stroke="#34D399" stroke-width="1"/>
+      <text x="232" y="29" fill="#A7F3D0" font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle">80% 動作</text>
+
+      <text x="14" y="56" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="16" font-weight="900">Executor Model</text>
+      <text x="14" y="77" fill="#6EE7B7" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Gemini 4 Hydrogen Low / Med（手腳）</text>
+      <text x="14" y="99" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="11">搜檔讀碼 · 精準編輯 · Build &amp; Test 自癒</text>
+    </g>
+
+    <!-- Bottom Efficiency Pill -->
+    <g transform="translate(18, 366)">
+      <rect width="278" height="30" rx="15" fill="rgba(16,185,129,0.16)" stroke="#34D399" stroke-width="1.2"/>
+      <text x="139" y="19.5" fill="#A7F3D0" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="middle">CONTEXT ISOLATION · -70% TOKEN COST</text>
+    </g>
+  </g>
+</svg>
