@@ -369,3 +369,13 @@ export async function dispatchWithEscalation(
 1. **架構面**：貫徹「大腦與手腳分離」，讓總監大腦永遠維持低負載與高清晰度。
 2. **經濟面**：透過 **L1–L4 模型階梯分流**（讓 80% 苦力活交給 Flash / Flash-Lite）與 **Static-First Prefix Caching**（砍掉 75–90% 靜態重複輸入成本），實戰中總體 Token 花費通常能直接下降 **80% 至 92%**。
 3. **工程面**：用嚴格的 **150 字 Subagent Return Contract** 取代隨興的文字對話，讓多代理協作真正成為可預期、可觀測、可規模化的軟體工程流水線。
+
+
+---
+
+## 延伸閱讀：同系列主題聚落
+
+- [Antigravity Orchestrator 完整使用攻略：大腦與手腳雙模型自動分工](/tutorials/antigravity-orchestrator-complete-guide-2026) — 直接啟用 IDE 內建的雙模型編排器，零配置實現大腦規劃與手腳執行分離。
+- [Gemini 4 四大元素模型實戰選型指南：Carbon、Neon、Hydrogen 與 Argon](/tutorials/gemini-4-models-selection-guide-2026) — 對應 L1～L4 任務難度挑選最省額度的元素模型。
+- [Model Context Protocol (MCP) 實戰全攻略](/tutorials/mcp-server-architecture-practical-guide) — 為 Multi-Agent 團隊打造標準化資料庫與工具調用協議伺服器。
+- [企業 AI 上線必備防線：Prompt Injection 防禦與雙層 Guardrails 架構](/tutorials/prompt-injection-defense-llm-guardrails) — 確保多智能體在調用外部資料與工具時的權限邊界安全。

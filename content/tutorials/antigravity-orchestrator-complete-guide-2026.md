@@ -266,3 +266,13 @@ orchestrator_settings:
 ## 總結：從「頂規模型硬幹」進化到「精準雙模型分工」
 
 2026 年的 AI 工程分水嶺不在於「誰買了最多旗艦額度」，而在於**誰懂得讓對的模型做對的事**。打開 **Antigravity Orchestrator Settings**，鎖定 **`Neon Medium + Hydrogen Low`** 日常黃金配對（硬核攻堅再請 **`Carbon`** 坐鎮大腦，絕不雙邊同開 `High`），搭配四邊界指令模板與 `AGENTS.md` 規範，現在就能立即享受速度翻倍、額度省下 70% 的開發體驗！
+
+
+---
+
+## 延伸閱讀：同系列主題聚落
+
+- [Gemini 4 四大元素模型實戰選型指南：Carbon、Neon、Hydrogen 與 Argon](/tutorials/gemini-4-models-selection-guide-2026) — 掌握 10 大真實開發情境與推理強度（Low / Medium / High）的最佳搭配。
+- [多智能體（Multi-Agent）調度與 Token 成本精算指南](/tutorials/multi-agent-orchestration-cost-optimization) — 進階多代理團隊編排、子代理回報契約與 Prompt Caching 成本優化。
+- [AI IDE 系統規則工程（.cursorrules 與 AGENTS.md）](/tutorials/cursor-windsurf-rules-engineering-2026) — 為 Orchestrator 與執行器建立零幻覺自動化開發憲法。
+- [給 Vibe Coder 的自動化驗收神盾：Playwright MCP E2E 視覺測試](/tutorials/automated-e2e-testing-playwright-ai-agents) — 讓 Executor 改完網頁後自動開瀏覽器跑完端到端驗收。

@@ -295,3 +295,13 @@ def route_gemini_4(task: str, files: int, failures: int = 0) -> tuple[str, str]:
 ## 總結：從「看運氣抽卡」進化到「精準算力調度」
 
 Gemini 4 的 **Carbon、Neon、Hydrogen** 與即將謝幕的 **Argon**，代表 AI 開發正式進入**「精細化算力工程」**時代。真正的專家從來不是永遠拉滿 `Carbon High`，而是用 **Carbon** 守住架構與資安防線、用 **Neon** 扛起跨檔開發與原 Argon 分析重任、用 **Hydrogen** 吞下 70% 的日常執行。現在就把上方憲法寫進你的 `AGENTS.md`，讓每分額度都花在刀口上！
+
+
+---
+
+## 延伸閱讀：同系列主題聚落
+
+- [Antigravity Orchestrator 完整使用攻略：大腦與手腳雙模型自動分工](/tutorials/antigravity-orchestrator-complete-guide-2026) — 實戰設定 `Orchestrator Model` 與 `Executor Model`，把選型策略落地成全自動雙模型開發管線。
+- [多智能體（Multi-Agent）調度與 Token 成本精算指南](/tutorials/multi-agent-orchestration-cost-optimization) — 深入拆解 L1～L4 任務分流與 Context 快取架構，實測再省 70% 額度。
+- [Vibe Coding 進階心法（上）：Harness Engineering 束具工程](/tutorials/vibe-coding-harness-engineering-part-1) — 在撰寫第一行程式前，先用規格卡與專案憲法框住 AI Agent 邊界。
+- [你的電腦能跑什麼 AI？16GB 到 128GB 本地 AI 硬體與調校實戰手冊](/tutorials/local-ai-hardware-tuning-guide) — 評估哪些任務適合交給雲端 Gemini 4、哪些適合留在本地端執行。

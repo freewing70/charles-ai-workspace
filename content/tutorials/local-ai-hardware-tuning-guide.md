@@ -81,3 +81,13 @@ export OLLAMA_CONTEXT_LENGTH=65536
 5. **想要快，先試 MoE 模型，再試著換一個軟體**
 6. **難的交給雲端，私密的、重複的留在本地**
 7. **Ollama 保持只聽本機 (localhost)，Agent 的資料夾裡不要放密碼**
+
+
+---
+
+## 延伸閱讀：同系列主題聚落
+
+- [本地 LLM 部署終極對決：vLLM vs. Ollama 吞吐量與架構實測](/tutorials/local-llm-deployment-vllm-ollama) — 從單機個人開發升級到高併發企業內網推論集群的完整實測。
+- [超低延遲本地語音 AI 管線實戰：Faster-Whisper × CosyVoice × 本地 LLM](/tutorials/local-voice-ai-tts-asr-low-latency-pipeline) — 打造 500ms 內首字發音的離線即時語音助理。
+- [企業級 RAG 檢索增強生成架構實戰](/tutorials/enterprise-rag-architecture-guide) — 結合本地模型與混合檢索、Reranker，將企業問答準確率拉升至 92% 以上。
+- [本地 AI 術語百科與系統觀念總覽](/tutorials/local-ai-terminology-encyclopedia) — 快速釐清量化、KV Cache、VRAM 與 MoE 等核心硬體術語。

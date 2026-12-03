@@ -20,6 +20,63 @@ if (!item) {
 const htmlContent = renderMarkdown(item.content);
 const playUrl = item.meta.playUrl || null;
 
+function extractFaqSchema(markdown: string) {
+  if (!markdown) return null;
+  const lines = markdown.split(/\r?\n/);
+  const faqs: { question: string; answer: string }[] = [];
+  let currentQ: string | null = null;
+  let currentA: string[] = [];
+
+  const flush = () => {
+    if (currentQ && currentA.length > 0) {
+      const cleanA = currentA
+        .join(' ')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/^>\s*/gm, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (cleanA.length > 10) {
+        faqs.push({ question: currentQ.trim(), answer: cleanA });
+      }
+    }
+    currentQ = null;
+    currentA = [];
+  };
+
+  for (const line of lines) {
+    const qMatch = line.match(/^#{3,4}\s*Q\d+[：:.\s]+(.+)$/);
+    if (qMatch) {
+      flush();
+      currentQ = qMatch[1].replace(/\*\*/g, '').replace(/^「|」$/g, '').trim();
+    } else if (currentQ) {
+      if (/^#{1,4}\s+/.test(line) || /^---+\s*$/.test(line)) {
+        flush();
+      } else if (line.trim()) {
+        currentA.push(line.trim());
+      }
+    }
+  }
+  flush();
+
+  if (faqs.length < 2) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.answer
+      }
+    }))
+  };
+}
+
+const faqSchema = extractFaqSchema(item.content);
+
 const allTutorials = getAllItems(false).filter(i => i.meta.type === 'tutorial' && i.meta.id !== item.meta.id);
 const relatedTutorials = allTutorials
   .map(other => {
@@ -41,6 +98,7 @@ const relatedTutorials = allTutorials
   publishedDate={item.meta.created}
   modifiedDate={item.meta.updated}
 >
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <!-- Breadcrumb -->
     <nav class="flex items-center gap-2 text-xs text-slate-500 font-mono mb-8" aria-label="Breadcrumb">

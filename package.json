@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "pnpm validate && pnpm check-size && pnpm audit:covers && pnpm build:index",
+    "prebuild": "pnpm validate && pnpm check-size && pnpm audit:covers && pnpm build:index && pnpm build:llms",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -15,6 +15,7 @@
     "check-size": "tsx scripts/check-file-sizes.ts",
     "audit:covers": "tsx scripts/audit-social-covers.ts",
     "build:index": "tsx scripts/build-search-index.ts",
+    "build:llms": "tsx scripts/build-llms-txt.ts",
     "add-content": "tsx scripts/add-content.ts"
   },
   "dependencies": {

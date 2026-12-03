@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://freewingbiz.com/sitemap-index.xml
+# LLMs Index: https://freewingbiz.com/llms.txt
