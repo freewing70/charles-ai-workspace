@@ -359,6 +359,14 @@ function renderPreview() {
   const ly = -Math.sin(elRad);
   const lz = Math.cos(azRad) * Math.cos(elRad);
 
+  const sideSign = state.az > 0 ? -1 : 1;
+  const fillRad = (sideSign * 50) * Math.PI / 180;
+  const fx = Math.sin(fillRad) * 0.9;
+  const fz = Math.cos(fillRad) * 0.9;
+  const rimRad = (sideSign * 145) * Math.PI / 180;
+  const rx = Math.sin(rimRad);
+  const rz = Math.cos(rimRad);
+
   const imgData = ctx.getImageData(cx - rad, cy - rad, rad * 2, rad * 2);
   const d = imgData.data;
   const sharp = 1 + (hardNum / 100) * 3.5;
@@ -372,14 +380,17 @@ function renderPreview() {
       const nz = Math.sqrt(1 - r2);
       const dot = Math.max(0, nx * lx + ny * ly + nz * lz);
       const keyTerm = Math.pow(dot, 1 / sharp) * keyI;
-      const fresnel = Math.pow(1 - nz, 2.6) * rimI;
+      const fillDot = Math.max(0.15, nx * fx + nz * fz);
+      const fillTerm = fillDot * fillI * 0.55;
+      const rimBias = Math.max(0.15, nx * rx + nz * rz * -0.5 + 0.45);
+      const fresnel = Math.pow(1 - nz, 2.3) * rimBias * rimI;
       let goboMask = 1;
       if (state.gobo && Math.sin((y + x * 0.35) * 0.28) > 0.15) goboMask = 0.18;
 
       const idx = (y * rad * 2 + x) * 4;
-      d[idx] = Math.min(255, 18 + kr * keyTerm * goboMask + 180 * fillI * 0.45 + rr * fresnel);
-      d[idx + 1] = Math.min(255, 22 + kg * keyTerm * goboMask + 195 * fillI * 0.45 + rg * fresnel);
-      d[idx + 2] = Math.min(255, 32 + kb * keyTerm * goboMask + 220 * fillI * 0.45 + rb * fresnel);
+      d[idx] = Math.min(255, 16 + kr * keyTerm * goboMask + 180 * fillTerm + rr * fresnel);
+      d[idx + 1] = Math.min(255, 20 + kg * keyTerm * goboMask + 195 * fillTerm + rg * fresnel);
+      d[idx + 2] = Math.min(255, 30 + kb * keyTerm * goboMask + 220 * fillTerm + rb * fresnel);
       d[idx + 3] = 255;
     }
   }
@@ -416,6 +427,21 @@ function renderRig() {
   ctx.fillRect(cx - 12, h - 38, 24, 16);
   ctx.fillText('CAMERA', cx, h - 10);
 
+  const sideSign = state.az > 0 ? -1 : 1;
+  const fillAz = sideSign * 50;
+  const fillRad = fillAz * Math.PI / 180;
+  const fillAlpha = state.ratio === '2:1' ? 0.95 : state.ratio === '4:1' ? 0.65 : state.ratio === '8:1' ? 0.35 : 0.15;
+  const fillX = cx + Math.sin(fillRad) * 110;
+  const fillY = cy + Math.cos(fillRad) * 110;
+
+  ctx.strokeStyle = `rgba(147,197,253,${fillAlpha * 0.6})`;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(fillX, fillY); ctx.lineTo(cx, cy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = `rgba(147,197,253,${fillAlpha})`;
+  ctx.beginPath(); ctx.arc(fillX, fillY, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText(`FILL ${state.ratio}`, fillX, fillY + 18);
+
   const rad = state.az * Math.PI / 180;
   const kx = cx + Math.sin(rad) * 130;
   const ky = cy + Math.cos(rad) * 130;
@@ -428,9 +454,17 @@ function renderRig() {
   ctx.fillText(`KEY ${state.az}°`, kx, ky - 14);
 
   if (state.rim !== 'none') {
+    const rimAz = sideSign * 145;
+    const rimRad = rimAz * Math.PI / 180;
+    const rx = cx + Math.sin(rimRad) * 138;
+    const ry = cy + Math.cos(rimRad) * 138;
+    ctx.strokeStyle = state.rimColor;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.setLineDash([]);
     ctx.fillStyle = state.rimColor;
-    ctx.beginPath(); ctx.arc(cx + 35, cy - 135, state.rim === 'strong' ? 9 : 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillText('RIM', cx + 35, cy - 148);
+    ctx.beginPath(); ctx.arc(rx, ry, state.rim === 'strong' ? 9 : 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('RIM', rx, ry - 13);
   }
 }
 
