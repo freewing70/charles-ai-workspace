@@ -5,6 +5,7 @@
 ## Interactive Tools & Flagship Skills
 
 - [AI 電影運鏡工程模擬器：40 款標準鏡頭語言 × 雙視角 3D 即時模擬 × 提示詞生成器](https://freewingbiz.com/skills/camera-controls/): 免費免註冊線上 3D 雙視角運鏡工作站，支援 40 款標準鏡頭、5 大短劇分鏡包，並一鍵編譯 Kling、Runway、Luma、Sora、Wan 提示詞。
+- [AI 電影佈光與色調 3D 模擬器：20 款名導光影 × 三點佈光即時模擬 × 主流影片提示詞編譯](https://freewingbiz.com/skills/lighting-studio/): 專為 AI 影視與短劇創作者打造的零依賴 3D 佈光與調色模擬工作站。整合 20 款經典電影佈光預設（林布蘭光、王家衛霓虹、諾蘭冷藍、百葉窗懸疑光）、即時三點佈光燈位圖，並一鍵編譯 MiniMax H3、Seedance、Kling 可靈、Magi-2 與 Midjourney/Flux 專用光影提示詞。
 - [AI Film Director｜Higgsfield Studio《HELL GRIND》研究與 AI 電影製作系統](https://freewingbiz.com/skills/ai-film-director/): 從 Higgsfield《HELL GRIND》115,581 筆生成紀錄研究出發的開源 AI 電影製作系統，整合角色一致性、Asset Library、World State、GEO、Acting、Camera、Prompt Compiler、生成 QC 與連戲管理。
 - [水墨武俠風 Skill｜東方國風寫意與墨氣劍意視覺提示詞架構規範](https://freewingbiz.com/skills/ink-wuxia-fantasy/): 專為遊戲概念美術師、數位插畫家與 AI 影視創作者打造的東方水墨 Prompt 模組。系統化規範俠客劍意、巨龍破雲、潑墨飛白與生宣留白意境，徹底解決 AI 生成國風時常見的西式奇幻霓虹感，穩定輸出極具張力與文化底蘊的東方武俠視覺資產。
 - [Living Watercolor RPG｜JRPG 動態水彩視覺風格系統與提示詞工程指南](https://freewingbiz.com/skills/living-watercolor-rpg/): 專為獨立遊戲開發者與數位概念美術師調校的 JRPG 動態水彩提示詞技能庫。透過嚴謹的顏料沉澱、水漬邊緣、手繪線稿與色彩疊層指令，消除數位 AI 生成圖的塑膠油膩感，穩定產出高一致性、具備手工呼吸感的日系奇幻美術資產。

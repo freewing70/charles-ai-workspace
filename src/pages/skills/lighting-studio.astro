@@ -1,0 +1,478 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getItemById } from '../../lib/content';
+import { renderMarkdown } from '../../lib/markdown';
+
+const skillItem = getItemById('lighting-studio', false);
+const guideHtml = skillItem ? renderMarkdown(skillItem.content) : '';
+const pageTitle = "AI 電影佈光與色調 3D 模擬器：20 款名導光影 × 三點佈光即時模擬 × 主流影片提示詞編譯";
+const pageDescription = "專為 AI 影視與短劇創作者打造的零依賴 3D 佈光與調色模擬工作站。整合 20 款經典電影佈光預設、即時三點佈光燈位圖，並一鍵編譯 MiniMax H3、Seedance、Kling 可靈、Magi-2 與 Midjourney/Flux 專用光影提示詞。";
+---
+
+<MainLayout
+  title={pageTitle}
+  description={pageDescription}
+  image="/assets/covers/lighting-studio.png"
+  type="article"
+  contentType="skill"
+  publishedDate="2026-12-07"
+  modifiedDate="2026-12-07"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500 font-mono">
+      <a href="/" class="hover:text-[#155EEF] transition-colors">首頁</a>
+      <span>/</span>
+      <a href="/skills" class="hover:text-[#155EEF] transition-colors">Skills</a>
+      <span>/</span>
+      <span class="text-[#07172D] font-bold">lighting-studio</span>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="freewing-card p-6 sm:p-10 border border-slate-200 bg-gradient-to-br from-slate-900 via-[#07172D] to-indigo-950 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="text-xs font-mono font-bold uppercase px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            AI CINEMA LIGHTING
+          </span>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            20 款名導光影預設
+          </span>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            三點佈光即時模擬
+          </span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+          AI 電影佈光與色調 3D 模擬器
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-6">
+          告別「塑膠網遊感」。透過即時三點佈光物理模擬與名導色溫控制，一鍵編譯輸出 <strong class="text-white">MiniMax H3、Seedance、Kling 可靈、Magi-2</strong> 與 <strong class="text-white">Midjourney / Flux</strong> 電影級光影提示詞。
+        </p>
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400 pt-4 border-t border-slate-800">
+          <div><span class="text-slate-500">支援模型:</span> <span class="text-slate-200 font-semibold">MiniMax H3 · Seedance · Kling 可靈 · Magi-2 · Midjourney / Flux</span></div>
+          <div><span class="text-slate-500">&bull;</span></div>
+          <div><span class="text-slate-500">核心優勢:</span> <span class="text-amber-300 font-semibold">零依賴純前端 60fps 渲染 · 免登入免費使用</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: INTERACTIVE 3D LIGHTING STUDIO -->
+    <section class="space-y-4" aria-label="3D 佈光模擬工作站">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#07172D] flex items-center gap-2">
+            <span>即時三點佈光與色調工作站</span>
+            <span class="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Lighting Studio Pro</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">左側選擇名導預設或拖拉燈位參數，右側即時預覽 3D 受光立體感與俯視燈位圖。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="badge-ratio" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-mono font-bold">光比 Key:Fill = 4.0 : 1</span>
+          <button id="btn-reset-light" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-mono font-semibold cursor-pointer">重設燈位</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row items-stretch gap-4">
+        <!-- LEFT CONTROLS -->
+        <div class="w-full lg:w-[340px] shrink-0 freewing-card p-4 border border-slate-200 bg-white rounded-2xl space-y-4">
+          <div>
+            <label for="preset-select" class="block text-xs font-bold text-slate-700 mb-1.5">🎬 20 款電影名導光影預設</label>
+            <select id="preset-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-[#07172D] focus:outline-none focus:border-[#155EEF]"></select>
+          </div>
+
+          <!-- Key Light -->
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-900">☀️ 主光 (Key Light)</span>
+              <span id="val-kelvin" class="text-[11px] font-mono font-bold text-amber-700">3200K</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>水平方位 (Azimuth)</span><span id="val-az">-45°</span></div>
+              <input id="sl-az" type="range" min="-180" max="180" value="-45" class="w-full accent-amber-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>俯仰高度 (Elevation)</span><span id="val-el">35°</span></div>
+              <input id="sl-el" type="range" min="-30" max="85" value="35" class="w-full accent-amber-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>主光強度</span><span id="val-key">85%</span></div>
+              <input id="sl-key" type="range" min="10" max="100" value="85" class="w-full accent-amber-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>色溫 (2200K 暖 ~ 9000K 冷)</span></div>
+              <input id="sl-kelvin" type="range" min="2200" max="9000" step="100" value="3200" class="w-full accent-amber-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>光質柔硬度 (Soft ~ Hard)</span><span id="val-hard">45%</span></div>
+              <input id="sl-hard" type="range" min="5" max="100" value="45" class="w-full accent-amber-600" />
+            </div>
+          </div>
+
+          <!-- Fill & Rim -->
+          <div class="p-3 rounded-xl bg-cyan-50/70 border border-cyan-200/80 space-y-2.5">
+            <span class="block text-xs font-bold text-cyan-950">💡 補光 &amp; 輪廓光 (Fill &amp; Rim)</span>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>補光強度 (Fill)</span><span id="val-fill">22%</span></div>
+              <input id="sl-fill" type="range" min="0" max="80" value="22" class="w-full accent-cyan-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>輪廓背光 (Rim Light)</span><span id="val-rim">75%</span></div>
+              <input id="sl-rim" type="range" min="0" max="100" value="75" class="w-full accent-cyan-600" />
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] font-mono text-slate-600">輪廓光色調</span>
+              <select id="sel-rim-color" class="px-2 py-1 rounded-lg border border-cyan-300 bg-white text-xs font-semibold text-slate-800">
+                <option value="#22d3ee">賽博青 Cyan</option>
+                <option value="#f472b6">霓虹洋紅 Magenta</option>
+                <option value="#fbbf24">黃金逆光 Gold</option>
+                <option value="#e2e8f0">冷冽白 Ice White</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Atmosphere -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>空氣丁達爾霧氣 (Haze)</span><span id="val-haze">35%</span></div>
+              <input id="sl-haze" type="range" min="0" max="100" value="35" class="w-full accent-indigo-600" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+              <input id="chk-gobo" type="checkbox" class="rounded accent-indigo-600" />
+              <span>開啟百葉窗條紋投影 (Venetian Blinds Gobo)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- RIGHT DUAL VIEWPORTS -->
+        <div class="flex-1 grid grid-cols-1 xl:grid-cols-5 gap-4">
+          <div class="xl:col-span-3 freewing-card p-3 bg-slate-950 border border-slate-800 rounded-2xl flex flex-col justify-between">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1 pb-2">
+              <span>VIEWPORT A · 2.39:1 CINEMA PREVIEW</span>
+              <span id="preset-badge" class="text-amber-300 font-bold">林布蘭光 (Rembrandt)</span>
+            </div>
+            <canvas id="canvas-preview" width="640" height="400" class="w-full h-auto rounded-xl bg-black border border-slate-800"></canvas>
+          </div>
+          <div class="xl:col-span-2 freewing-card p-3 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col justify-between">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1 pb-2">
+              <span>VIEWPORT B · TOP-DOWN RIG</span>
+              <span class="text-cyan-300">俯視燈位圖</span>
+            </div>
+            <canvas id="canvas-rig" width="380" height="400" class="w-full h-auto rounded-xl bg-[#070B14] border border-slate-800"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 2026 MAINSTREAM VIDEO PROMPT COMPILER -->
+    <section class="freewing-card p-6 sm:p-8 border border-slate-200 bg-white rounded-2xl space-y-5 shadow-sm" aria-label="主流影片提示詞編譯器">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#07172D]">⚡ 2026 主流影片模型光影提示詞編譯器</h2>
+          <p class="text-xs sm:text-sm text-slate-500">輸入主體場景，即時將上方 3D 燈位與色溫參數編譯為各平台專用 Prompt。</p>
+        </div>
+        <button id="btn-copy-prompt" class="px-4 py-2 rounded-xl bg-[#155EEF] hover:bg-[#0D47C2] text-white text-xs font-bold transition-colors cursor-pointer self-start sm:self-auto">
+          📋 一鍵複製提示詞
+        </button>
+      </div>
+
+      <div>
+        <label for="input-subject" class="block text-xs font-bold text-slate-700 mb-1.5">主體與場景描述 (Subject &amp; Scene)</label>
+        <input id="input-subject" type="text" value="A lone detective standing in a rain-soaked neon alley at night" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono text-[#07172D] focus:outline-none focus:border-[#155EEF]" />
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="model-tabs">
+        <button data-model="minimax" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#07172D] text-white cursor-pointer">MiniMax H3</button>
+        <button data-model="seedance" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Seedance</button>
+        <button data-model="kling" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Kling 可靈</button>
+        <button data-model="magi2" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Magi-2</button>
+        <button data-model="mjflux" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Midjourney / Flux</button>
+      </div>
+
+      <pre id="prompt-output" class="p-4 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap border border-slate-800"></pre>
+    </section>
+
+    <!-- Cross-Tool Flywheel Banner -->
+    <a href="/skills/camera-controls/" class="block p-6 rounded-2xl bg-gradient-to-r from-[#07172D] to-[#155EEF] text-white shadow-md hover:shadow-xl transition-all">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">AI CINEMATOGRAPHY FLYWHEEL</span>
+          <h3 class="text-lg sm:text-xl font-extrabold mt-1">調好光影後，下一步：前往《AI 電影運鏡 3D 模擬器》鎖定鏡頭軌跡 &rarr;</h3>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1">40 款標準鏡頭語言 × 5 大爆款短劇分鏡模板，打造完整院線級 AI 短片。</p>
+        </div>
+        <span class="px-4 py-2 rounded-xl bg-white text-[#07172D] text-xs font-extrabold whitespace-nowrap self-start sm:self-center">開啟運鏡模擬器</span>
+      </div>
+    </a>
+
+    <!-- Educational Guide -->
+    {guideHtml && (
+      <article class="freewing-card p-6 sm:p-12 prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-[#07172D]">
+        <div set:html={guideHtml} />
+      </article>
+    )}
+  </div>
+</MainLayout>
+
+<script is:inline>
+const PRESETS = [
+  { name: "1. 林布蘭光 (Rembrandt Classic)", az: -45, el: 40, key: 88, kelvin: 3200, hard: 45, fill: 20, rim: 65, rimColor: "#fbbf24", haze: 25, gobo: false },
+  { name: "2. 王家衛霓虹夜色 (Wong Kar-wai Neon)", az: -65, el: 15, key: 75, kelvin: 2600, hard: 55, fill: 15, rim: 90, rimColor: "#22d3ee", haze: 65, gobo: false },
+  { name: "3. 諾蘭冷冽硬科幻 (Nolan Cold Steel)", az: 50, el: 50, key: 85, kelvin: 7200, hard: 75, fill: 18, rim: 80, rimColor: "#e2e8f0", haze: 40, gobo: false },
+  { name: "4. 黑色電影百葉窗 (Film Noir Blinds)", az: -55, el: 25, key: 95, kelvin: 4800, hard: 95, fill: 5, rim: 70, rimColor: "#e2e8f0", haze: 45, gobo: true },
+  { name: "5. 賽博龐克雙色撞色 (Cyberpunk Bi-Color)", az: -75, el: 20, key: 82, kelvin: 8200, hard: 60, fill: 15, rim: 95, rimColor: "#f472b6", haze: 70, gobo: false },
+  { name: "6. 黃金時刻逆光 (Golden Hour Backlit)", az: 135, el: 18, key: 70, kelvin: 2800, hard: 30, fill: 35, rim: 95, rimColor: "#fbbf24", haze: 55, gobo: false },
+  { name: "7. 教父頂光壓迫感 (Godfather Overhead)", az: 0, el: 80, key: 90, kelvin: 3000, hard: 70, fill: 8, rim: 35, rimColor: "#fbbf24", haze: 30, gobo: false },
+  { name: "8. 蝴蝶光美妝棚拍 (Paramount Butterfly)", az: 0, el: 35, key: 85, kelvin: 5400, hard: 20, fill: 45, rim: 50, rimColor: "#e2e8f0", haze: 10, gobo: false },
+  { name: "9. 側逆光剪影懸疑 (Rim Silhouette)", az: 150, el: 20, key: 25, kelvin: 6500, hard: 85, fill: 5, rim: 100, rimColor: "#22d3ee", haze: 60, gobo: false },
+  { name: "10. 銀翼殺手琥珀霧氣 (Blade Runner Amber)", az: -40, el: 30, key: 80, kelvin: 2300, hard: 40, fill: 15, rim: 60, rimColor: "#fbbf24", haze: 85, gobo: false },
+  { name: "11. 陰天漫射柔光 (Overcast Softbox)", az: -20, el: 55, key: 70, kelvin: 6000, hard: 10, fill: 50, rim: 30, rimColor: "#e2e8f0", haze: 20, gobo: false },
+  { name: "12. 燭光微光特寫 (Candlelight Intimacy)", az: -35, el: -10, key: 75, kelvin: 2200, hard: 35, fill: 10, rim: 40, rimColor: "#fbbf24", haze: 25, gobo: false },
+  { name: "13. 恐怖片底光 (Horror Under-Light)", az: 10, el: -30, key: 90, kelvin: 6800, hard: 85, fill: 5, rim: 65, rimColor: "#22d3ee", haze: 50, gobo: false },
+  { name: "14. 藍調時刻孤獨感 (Blue Hour Solitude)", az: 60, el: 30, key: 65, kelvin: 8500, hard: 25, fill: 25, rim: 75, rimColor: "#22d3ee", haze: 45, gobo: false },
+  { name: "15. 分割光雙重人格 (Split Chiaroscuro)", az: -90, el: 10, key: 95, kelvin: 4500, hard: 90, fill: 4, rim: 55, rimColor: "#e2e8f0", haze: 20, gobo: false },
+  { name: "16. 商業產品高調白 (High-Key Commercial)", az: -30, el: 40, key: 90, kelvin: 5600, hard: 15, fill: 70, rim: 60, rimColor: "#e2e8f0", haze: 5, gobo: false },
+  { name: "17. 沙丘沙漠烈日 (Dune Harsh Sun)", az: 70, el: 65, key: 100, kelvin: 3800, hard: 95, fill: 20, rim: 70, rimColor: "#fbbf24", haze: 50, gobo: false },
+  { name: "18. 醫院冷白無影感 (Clinical Fluorescent)", az: 0, el: 75, key: 80, kelvin: 6600, hard: 30, fill: 60, rim: 25, rimColor: "#e2e8f0", haze: 15, gobo: false },
+  { name: "19. 舞台聚光燈 (Stage Spotlight)", az: 0, el: 60, key: 100, kelvin: 4200, hard: 90, fill: 5, rim: 80, rimColor: "#fbbf24", haze: 75, gobo: false },
+  { name: "20. 賽博雨夜洋紅反光 (Neon Rain Magenta)", az: 55, el: 20, key: 78, kelvin: 7400, hard: 50, fill: 14, rim: 95, rimColor: "#f472b6", haze: 65, gobo: false }
+];
+
+const state = { ...PRESETS[0], model: 'minimax' };
+const els = {
+  preset: document.getElementById('preset-select'),
+  az: document.getElementById('sl-az'),
+  el: document.getElementById('sl-el'),
+  key: document.getElementById('sl-key'),
+  kelvin: document.getElementById('sl-kelvin'),
+  hard: document.getElementById('sl-hard'),
+  fill: document.getElementById('sl-fill'),
+  rim: document.getElementById('sl-rim'),
+  rimColor: document.getElementById('sel-rim-color'),
+  haze: document.getElementById('sl-haze'),
+  gobo: document.getElementById('chk-gobo'),
+  subject: document.getElementById('input-subject'),
+  output: document.getElementById('prompt-output'),
+  preview: document.getElementById('canvas-preview'),
+  rig: document.getElementById('canvas-rig')
+};
+
+PRESETS.forEach((p, idx) => {
+  const opt = document.createElement('option');
+  opt.value = idx;
+  opt.textContent = p.name;
+  els.preset.appendChild(opt);
+});
+
+function kelvinToRgb(k) {
+  const t = k / 100;
+  let r, g, b;
+  if (t <= 66) {
+    r = 255;
+    g = Math.min(255, Math.max(0, 99.47 * Math.log(t) - 161.12));
+    b = t <= 19 ? 0 : Math.min(255, Math.max(0, 138.52 * Math.log(t - 10) - 305.04));
+  } else {
+    r = Math.min(255, Math.max(0, 329.7 * Math.pow(t - 60, -0.1332)));
+    g = Math.min(255, Math.max(0, 288.12 * Math.pow(t - 60, -0.0755)));
+    b = 255;
+  }
+  return [Math.round(r), Math.round(g), Math.round(b)];
+}
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function renderPreview() {
+  const ctx = els.preview.getContext('2d');
+  const w = els.preview.width, h = els.preview.height;
+  const [kr, kg, kb] = kelvinToRgb(state.kelvin);
+  const [rr, rg, rb] = hexToRgb(state.rimColor);
+
+  ctx.fillStyle = '#050811';
+  ctx.fillRect(0, 0, w, h);
+
+  // Volumetric haze glow
+  if (state.haze > 0) {
+    const lx = w / 2 + Math.sin(state.az * Math.PI / 180) * 220;
+    const ly = h / 2 - Math.sin(state.el * Math.PI / 180) * 160;
+    const grad = ctx.createRadialGradient(lx, ly, 10, lx, ly, 360);
+    grad.addColorStop(0, `rgba(${kr},${kg},${kb},${(state.haze / 100) * 0.35})`);
+    grad.addColorStop(1, 'rgba(5,8,17,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 3D Shaded Sphere + Bust Silhouette
+  const cx = w / 2, cy = h / 2 + 10, rad = 92;
+  const azRad = state.az * Math.PI / 180;
+  const elRad = state.el * Math.PI / 180;
+  const lx = Math.sin(azRad) * Math.cos(elRad);
+  const ly = -Math.sin(elRad);
+  const lz = Math.cos(azRad) * Math.cos(elRad);
+
+  const imgData = ctx.getImageData(cx - rad, cy - rad, rad * 2, rad * 2);
+  const d = imgData.data;
+  const keyI = state.key / 100;
+  const fillI = state.fill / 100;
+  const rimI = state.rim / 100;
+  const sharp = 1 + (state.hard / 100) * 3.5;
+
+  for (let y = 0; y < rad * 2; y++) {
+    for (let x = 0; x < rad * 2; x++) {
+      const nx = (x - rad) / rad;
+      const ny = (y - rad) / rad;
+      const r2 = nx * nx + ny * ny;
+      if (r2 > 1) continue;
+      const nz = Math.sqrt(1 - r2);
+      const dot = Math.max(0, nx * lx + ny * ly + nz * lz);
+      const keyTerm = Math.pow(dot, 1 / sharp) * keyI;
+      const fresnel = Math.pow(1 - nz, 2.6) * rimI;
+      let goboMask = 1;
+      if (state.gobo && Math.sin((y + x * 0.35) * 0.28) > 0.15) goboMask = 0.18;
+
+      const idx = (y * rad * 2 + x) * 4;
+      d[idx] = Math.min(255, 18 + kr * keyTerm * goboMask + 180 * fillI * 0.45 + rr * fresnel);
+      d[idx + 1] = Math.min(255, 22 + kg * keyTerm * goboMask + 195 * fillI * 0.45 + rg * fresnel);
+      d[idx + 2] = Math.min(255, 32 + kb * keyTerm * goboMask + 220 * fillI * 0.45 + rb * fresnel);
+      d[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(imgData, cx - rad, cy - rad);
+
+  // 2.39:1 Cinema Letterbox Bars
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, w, 44);
+  ctx.fillRect(0, h - 44, w, 44);
+}
+
+function renderRig() {
+  const ctx = els.rig.getContext('2d');
+  const w = els.rig.width, h = els.rig.height;
+  const cx = w / 2, cy = h / 2;
+  const [kr, kg, kb] = kelvinToRgb(state.kelvin);
+
+  ctx.fillStyle = '#070B14';
+  ctx.fillRect(0, 0, w, h);
+
+  // Radar rings
+  ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+  ctx.lineWidth = 1;
+  [55, 105, 150].forEach(r => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+
+  // Subject & Camera
+  ctx.fillStyle = '#E2E8F0';
+  ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = 'bold 11px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('SUBJECT', cx, cy + 25);
+
+  ctx.fillStyle = '#38BDF8';
+  ctx.fillRect(cx - 12, h - 38, 24, 16);
+  ctx.fillText('CAMERA', cx, h - 10);
+
+  // Key Light Position
+  const rad = state.az * Math.PI / 180;
+  const kx = cx + Math.sin(rad) * 130;
+  const ky = cy + Math.cos(rad) * 130;
+  ctx.strokeStyle = `rgb(${kr},${kg},${kb})`;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(cx, cy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = `rgb(${kr},${kg},${kb})`;
+  ctx.beginPath(); ctx.arc(kx, ky, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText(`KEY ${state.az}°`, kx, ky - 14);
+
+  // Rim Light
+  ctx.fillStyle = state.rimColor;
+  ctx.beginPath(); ctx.arc(cx + 35, cy - 135, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillText('RIM', cx + 35, cy - 148);
+}
+
+function updatePrompt() {
+  const ratio = state.fill > 0 ? (state.key / state.fill).toFixed(1) : '16.0';
+  document.getElementById('badge-ratio').textContent = `光比 Key:Fill = ${ratio} : 1`;
+  document.getElementById('val-az').textContent = `${state.az}°`;
+  document.getElementById('val-el').textContent = `${state.el}°`;
+  document.getElementById('val-key').textContent = `${state.key}%`;
+  document.getElementById('val-kelvin').textContent = `${state.kelvin}K`;
+  document.getElementById('val-hard').textContent = `${state.hard}%`;
+  document.getElementById('val-fill').textContent = `${state.fill}%`;
+  document.getElementById('val-rim').textContent = `${state.rim}%`;
+  document.getElementById('val-haze').textContent = `${state.haze}%`;
+
+  const tempDesc = state.kelvin < 3400 ? 'warm tungsten amber' : state.kelvin > 6200 ? 'cool icy blue' : 'neutral daylight';
+  const hardDesc = state.hard > 65 ? 'hard crisp shadows' : state.hard < 30 ? 'soft diffused wrap-around light' : 'sculpted cinematic falloff';
+  const sideDesc = state.az < -20 ? 'from camera-left' : state.az > 20 ? 'from camera-right' : 'frontal overhead';
+  const rimNames = { '#22d3ee': 'cyan neon', '#f472b6': 'magenta neon', '#fbbf24': 'warm golden', '#e2e8f0': 'crisp white' };
+  const rimDesc = state.rim > 20 ? `, strong ${rimNames[state.rimColor] || 'cyan'} rim light separating subject from background` : '';
+  const hazeDesc = state.haze > 40 ? ', atmospheric volumetric haze and light rays' : '';
+  const goboDesc = state.gobo ? ', dramatic venetian blind gobo shadow stripes' : '';
+  const subj = els.subject.value.trim() || 'A cinematic portrait';
+
+  const prompts = {
+    minimax: `${subj}, ${tempDesc} key light ${sideDesc} at ${state.el}° elevation with ${hardDesc}, contrast ratio ${ratio}:1${rimDesc}${hazeDesc}${goboDesc}, 35mm anamorphic cinema look.`,
+    seedance: `${subj}. Lighting setup: ${tempDesc} key light (${state.kelvin}K) positioned ${sideDesc} with ${hardDesc}, subtle ${state.fill}% fill${rimDesc}${hazeDesc}${goboDesc}, realistic skin highlights.`,
+    kling: `${subj}, chiaroscuro ${ratio}:1 lighting, ${tempDesc} key light ${sideDesc}, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 2.39:1 widescreen film color grading.`,
+    magi2: `${subj}, physically accurate three-point lighting, ${state.kelvin}K ${tempDesc} key light ${sideDesc} (${state.el}°), ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, rich ambient occlusion.`,
+    mjflux: `${subj}, cinematic three-point lighting, ${tempDesc} key light ${sideDesc}, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 35mm film grain, anamorphic lens --ar 21:9`
+  };
+  els.output.textContent = prompts[state.model];
+}
+
+function syncAll() {
+  renderPreview();
+  renderRig();
+  updatePrompt();
+}
+
+els.preset.addEventListener('change', (e) => {
+  const p = PRESETS[Number(e.target.value)];
+  Object.assign(state, p);
+  els.az.value = p.az; els.el.value = p.el; els.key.value = p.key; els.kelvin.value = p.kelvin;
+  els.hard.value = p.hard; els.fill.value = p.fill; els.rim.value = p.rim; els.rimColor.value = p.rimColor;
+  els.haze.value = p.haze; els.gobo.checked = p.gobo;
+  document.getElementById('preset-badge').textContent = p.name.replace(/^\d+\.\s*/, '');
+  syncAll();
+});
+
+[['az','az'],['el','el'],['key','key'],['kelvin','kelvin'],['hard','hard'],['fill','fill'],['rim','rim'],['haze','haze']].forEach(([elKey, stKey]) => {
+  els[elKey].addEventListener('input', (e) => { state[stKey] = Number(e.target.value); syncAll(); });
+});
+els.rimColor.addEventListener('change', (e) => { state.rimColor = e.target.value; syncAll(); });
+els.gobo.addEventListener('change', (e) => { state.gobo = e.target.checked; syncAll(); });
+els.subject.addEventListener('input', updatePrompt);
+
+document.getElementById('btn-reset-light').addEventListener('click', () => {
+  els.preset.value = '0';
+  els.preset.dispatchEvent(new Event('change'));
+});
+
+document.querySelectorAll('#model-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.model = btn.dataset.model;
+    document.querySelectorAll('#model-tabs button').forEach(b => {
+      b.className = b === btn
+        ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#07172D] text-white cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+    });
+    updatePrompt();
+  });
+});
+
+document.getElementById('btn-copy-prompt').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(els.output.textContent);
+  const btn = document.getElementById('btn-copy-prompt');
+  btn.textContent = '✅ 已複製！';
+  setTimeout(() => btn.textContent = '📋 一鍵複製提示詞', 1800);
+});
+
+syncAll();
+</script>

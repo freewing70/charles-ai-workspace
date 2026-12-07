@@ -1,5 +1,36 @@
 [
   {
+    "id": "lighting-studio",
+    "title": "AI 電影佈光與色調 3D 模擬器：20 款名導光影 × 三點佈光即時模擬 × 主流影片提示詞編譯",
+    "type": "skill",
+    "category": "AI 電影製作",
+    "summary": "專為 AI 影視與短劇創作者打造的零依賴 3D 佈光與調色模擬工作站。整合 20 款經典電影佈光預設（林布蘭光、王家衛霓虹、諾蘭冷藍、百葉窗懸疑光）、即時三點佈光燈位圖，並一鍵編譯 MiniMax H3、Seedance、Kling 可靈、Magi-2 與 Midjourney/Flux 專用光影提示詞。",
+    "tags": [
+      "AI佈光",
+      "電影光影",
+      "三點佈光",
+      "MiniMax H3",
+      "Seedance",
+      "可靈Kling",
+      "Magi-2",
+      "Prompt生成器"
+    ],
+    "tools": [
+      "MiniMax H3",
+      "Seedance",
+      "Kling AI",
+      "Magi-2",
+      "Midjourney / Flux",
+      "HTML5 Canvas",
+      "Vanilla JS"
+    ],
+    "created": "2026-12-07",
+    "updated": "2026-12-07",
+    "url": "/skills/lighting-studio",
+    "cover": "/assets/covers/lighting-studio.png",
+    "featured": true
+  },
+  {
     "id": "antigravity-orchestrator-complete-guide-2026",
     "title": "Antigravity Orchestrator 完整使用攻略：大腦與手腳雙模型自動分工，省下 70% Token 額度實戰指南",
     "type": "tutorial",
