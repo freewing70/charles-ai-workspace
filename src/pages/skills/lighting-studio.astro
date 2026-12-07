@@ -86,41 +86,74 @@ const pageDescription = "專為 AI 影視與短劇創作者打造的零依賴 3D
           <!-- Key Light -->
           <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amber-900">☀️ 主光 (Key Light)</span>
+              <span class="text-xs font-bold text-amber-900">☀️ 主光機位與色溫 (Key Light)</span>
               <span id="val-kelvin" class="text-[11px] font-mono font-bold text-amber-700">3200K</span>
             </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>水平方位 (Azimuth)</span><span id="val-az">-45°</span></div>
-              <input id="sl-az" type="range" min="-180" max="180" value="-45" class="w-full accent-amber-600" />
+            <div>
+              <label for="sel-az" class="block text-[11px] font-mono text-slate-600 mb-1">水平機位檔位 (Azimuth)</label>
+              <select id="sel-az" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-slate-800">
+                <option value="0">0° 正面平光 (Frontal)</option>
+                <option value="-45" selected>-45° 左側林布蘭光 (Rembrandt Left)</option>
+                <option value="45">+45° 右側林布蘭光 (Rembrandt Right)</option>
+                <option value="-90">-90° 左側分割光 (Split Left)</option>
+                <option value="90">+90° 右側分割光 (Split Right)</option>
+                <option value="-135">-135° 左後側逆光 (Kicker Left)</option>
+                <option value="135">+135° 右後側逆光 (Kicker Right)</option>
+                <option value="180">180° 正背後剪影 (Silhouette)</option>
+              </select>
             </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>俯仰高度 (Elevation)</span><span id="val-el">35°</span></div>
-              <input id="sl-el" type="range" min="-30" max="85" value="35" class="w-full accent-amber-600" />
+            <div>
+              <label for="sel-el" class="block text-[11px] font-mono text-slate-600 mb-1">垂直高度檔位 (Elevation)</label>
+              <select id="sel-el" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-slate-800">
+                <option value="-25">-25° 恐怖底光 (Under-Light)</option>
+                <option value="0">0° 平視水平光 (Eye-Level)</option>
+                <option value="40" selected>40° 經典高角度 (High-Angle)</option>
+                <option value="75">75° 教父頂光 (Overhead)</option>
+              </select>
             </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>主光強度</span><span id="val-key">85%</span></div>
-              <input id="sl-key" type="range" min="10" max="100" value="85" class="w-full accent-amber-600" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>色溫 (2200K 暖 ~ 9000K 冷)</span></div>
-              <input id="sl-kelvin" type="range" min="2200" max="9000" step="100" value="3200" class="w-full accent-amber-600" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>光質柔硬度 (Soft ~ Hard)</span><span id="val-hard">45%</span></div>
-              <input id="sl-hard" type="range" min="5" max="100" value="45" class="w-full accent-amber-600" />
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="sel-kelvin" class="block text-[11px] font-mono text-slate-600 mb-1">色溫檔位</label>
+                <select id="sel-kelvin" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-slate-800">
+                  <option value="2400">2400K 燭光極暖</option>
+                  <option value="3200" selected>3200K 暖橘鎢絲</option>
+                  <option value="4500">4500K 暖白電影</option>
+                  <option value="5600">5600K 自然日光</option>
+                  <option value="7500">7500K 冷冽月光</option>
+                </select>
+              </div>
+              <div>
+                <label for="sel-hard" class="block text-[11px] font-mono text-slate-600 mb-1">光質柔硬</label>
+                <select id="sel-hard" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-slate-800">
+                  <option value="soft">柔光箱 Softbox</option>
+                  <option value="sculpted" selected>標準塑形 Sculpted</option>
+                  <option value="hard">硬核銳利 Hard</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <!-- Fill & Rim -->
+          <!-- Contrast & Rim -->
           <div class="p-3 rounded-xl bg-cyan-50/70 border border-cyan-200/80 space-y-2.5">
-            <span class="block text-xs font-bold text-cyan-950">💡 補光 &amp; 輪廓光 (Fill &amp; Rim)</span>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>補光強度 (Fill)</span><span id="val-fill">22%</span></div>
-              <input id="sl-fill" type="range" min="0" max="80" value="22" class="w-full accent-cyan-600" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>輪廓背光 (Rim Light)</span><span id="val-rim">75%</span></div>
-              <input id="sl-rim" type="range" min="0" max="100" value="75" class="w-full accent-cyan-600" />
+            <span class="block text-xs font-bold text-cyan-950">💡 光比與輪廓背光 (Contrast &amp; Rim)</span>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="sel-ratio" class="block text-[11px] font-mono text-slate-600 mb-1">明暗光比 (Key:Fill)</label>
+                <select id="sel-ratio" class="w-full px-2 py-1.5 rounded-lg border border-cyan-300 bg-white text-xs font-semibold text-slate-800">
+                  <option value="2:1">2:1 高調明亮</option>
+                  <option value="4:1" selected>4:1 自然敘事</option>
+                  <option value="8:1">8:1 戲劇懸疑</option>
+                  <option value="16:1">16:1 黑色電影</option>
+                </select>
+              </div>
+              <div>
+                <label for="sel-rim" class="block text-[11px] font-mono text-slate-600 mb-1">輪廓背光強度</label>
+                <select id="sel-rim" class="w-full px-2 py-1.5 rounded-lg border border-cyan-300 bg-white text-xs font-semibold text-slate-800">
+                  <option value="none">關閉 (None)</option>
+                  <option value="subtle">微弱勾邊 (Subtle)</option>
+                  <option value="strong" selected>強烈分離 (Strong)</option>
+                </select>
+              </div>
             </div>
             <div class="flex items-center justify-between pt-1">
               <span class="text-[11px] font-mono text-slate-600">輪廓光色調</span>
@@ -135,9 +168,13 @@ const pageDescription = "專為 AI 影視與短劇創作者打造的零依賴 3D
 
           <!-- Atmosphere -->
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-mono text-slate-600"><span>空氣丁達爾霧氣 (Haze)</span><span id="val-haze">35%</span></div>
-              <input id="sl-haze" type="range" min="0" max="100" value="35" class="w-full accent-indigo-600" />
+            <div>
+              <label for="sel-haze" class="block text-[11px] font-mono text-slate-600 mb-1">空氣丁達爾霧氣 (Atmosphere)</label>
+              <select id="sel-haze" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800">
+                <option value="clear">清澈無霧 (Clear)</option>
+                <option value="mist" selected>輕微空氣感 (Mist)</option>
+                <option value="volumetric">強烈丁達爾光束 (Volumetric Fog)</option>
+              </select>
             </div>
             <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
               <input id="chk-gobo" type="checkbox" class="rounded accent-indigo-600" />
@@ -219,40 +256,39 @@ const pageDescription = "專為 AI 影視與短劇創作者打造的零依賴 3D
 
 <script is:inline>
 const PRESETS = [
-  { name: "1. 林布蘭光 (Rembrandt Classic)", az: -45, el: 40, key: 88, kelvin: 3200, hard: 45, fill: 20, rim: 65, rimColor: "#fbbf24", haze: 25, gobo: false },
-  { name: "2. 王家衛霓虹夜色 (Wong Kar-wai Neon)", az: -65, el: 15, key: 75, kelvin: 2600, hard: 55, fill: 15, rim: 90, rimColor: "#22d3ee", haze: 65, gobo: false },
-  { name: "3. 諾蘭冷冽硬科幻 (Nolan Cold Steel)", az: 50, el: 50, key: 85, kelvin: 7200, hard: 75, fill: 18, rim: 80, rimColor: "#e2e8f0", haze: 40, gobo: false },
-  { name: "4. 黑色電影百葉窗 (Film Noir Blinds)", az: -55, el: 25, key: 95, kelvin: 4800, hard: 95, fill: 5, rim: 70, rimColor: "#e2e8f0", haze: 45, gobo: true },
-  { name: "5. 賽博龐克雙色撞色 (Cyberpunk Bi-Color)", az: -75, el: 20, key: 82, kelvin: 8200, hard: 60, fill: 15, rim: 95, rimColor: "#f472b6", haze: 70, gobo: false },
-  { name: "6. 黃金時刻逆光 (Golden Hour Backlit)", az: 135, el: 18, key: 70, kelvin: 2800, hard: 30, fill: 35, rim: 95, rimColor: "#fbbf24", haze: 55, gobo: false },
-  { name: "7. 教父頂光壓迫感 (Godfather Overhead)", az: 0, el: 80, key: 90, kelvin: 3000, hard: 70, fill: 8, rim: 35, rimColor: "#fbbf24", haze: 30, gobo: false },
-  { name: "8. 蝴蝶光美妝棚拍 (Paramount Butterfly)", az: 0, el: 35, key: 85, kelvin: 5400, hard: 20, fill: 45, rim: 50, rimColor: "#e2e8f0", haze: 10, gobo: false },
-  { name: "9. 側逆光剪影懸疑 (Rim Silhouette)", az: 150, el: 20, key: 25, kelvin: 6500, hard: 85, fill: 5, rim: 100, rimColor: "#22d3ee", haze: 60, gobo: false },
-  { name: "10. 銀翼殺手琥珀霧氣 (Blade Runner Amber)", az: -40, el: 30, key: 80, kelvin: 2300, hard: 40, fill: 15, rim: 60, rimColor: "#fbbf24", haze: 85, gobo: false },
-  { name: "11. 陰天漫射柔光 (Overcast Softbox)", az: -20, el: 55, key: 70, kelvin: 6000, hard: 10, fill: 50, rim: 30, rimColor: "#e2e8f0", haze: 20, gobo: false },
-  { name: "12. 燭光微光特寫 (Candlelight Intimacy)", az: -35, el: -10, key: 75, kelvin: 2200, hard: 35, fill: 10, rim: 40, rimColor: "#fbbf24", haze: 25, gobo: false },
-  { name: "13. 恐怖片底光 (Horror Under-Light)", az: 10, el: -30, key: 90, kelvin: 6800, hard: 85, fill: 5, rim: 65, rimColor: "#22d3ee", haze: 50, gobo: false },
-  { name: "14. 藍調時刻孤獨感 (Blue Hour Solitude)", az: 60, el: 30, key: 65, kelvin: 8500, hard: 25, fill: 25, rim: 75, rimColor: "#22d3ee", haze: 45, gobo: false },
-  { name: "15. 分割光雙重人格 (Split Chiaroscuro)", az: -90, el: 10, key: 95, kelvin: 4500, hard: 90, fill: 4, rim: 55, rimColor: "#e2e8f0", haze: 20, gobo: false },
-  { name: "16. 商業產品高調白 (High-Key Commercial)", az: -30, el: 40, key: 90, kelvin: 5600, hard: 15, fill: 70, rim: 60, rimColor: "#e2e8f0", haze: 5, gobo: false },
-  { name: "17. 沙丘沙漠烈日 (Dune Harsh Sun)", az: 70, el: 65, key: 100, kelvin: 3800, hard: 95, fill: 20, rim: 70, rimColor: "#fbbf24", haze: 50, gobo: false },
-  { name: "18. 醫院冷白無影感 (Clinical Fluorescent)", az: 0, el: 75, key: 80, kelvin: 6600, hard: 30, fill: 60, rim: 25, rimColor: "#e2e8f0", haze: 15, gobo: false },
-  { name: "19. 舞台聚光燈 (Stage Spotlight)", az: 0, el: 60, key: 100, kelvin: 4200, hard: 90, fill: 5, rim: 80, rimColor: "#fbbf24", haze: 75, gobo: false },
-  { name: "20. 賽博雨夜洋紅反光 (Neon Rain Magenta)", az: 55, el: 20, key: 78, kelvin: 7400, hard: 50, fill: 14, rim: 95, rimColor: "#f472b6", haze: 65, gobo: false }
+  { name: "1. 林布蘭光 (Rembrandt Classic)", az: -45, el: 40, kelvin: 3200, hard: "sculpted", ratio: "4:1", rim: "strong", rimColor: "#fbbf24", haze: "mist", gobo: false },
+  { name: "2. 王家衛霓虹夜色 (Wong Kar-wai Neon)", az: -45, el: 0, kelvin: 2400, hard: "sculpted", ratio: "8:1", rim: "strong", rimColor: "#22d3ee", haze: "volumetric", gobo: false },
+  { name: "3. 諾蘭冷冽硬科幻 (Nolan Cold Steel)", az: 45, el: 40, kelvin: 7500, hard: "hard", ratio: "4:1", rim: "strong", rimColor: "#e2e8f0", haze: "mist", gobo: false },
+  { name: "4. 黑色電影百葉窗 (Film Noir Blinds)", az: -45, el: 40, kelvin: 4500, hard: "hard", ratio: "16:1", rim: "strong", rimColor: "#e2e8f0", haze: "mist", gobo: true },
+  { name: "5. 賽博龐克雙色撞色 (Cyberpunk Bi-Color)", az: -90, el: 0, kelvin: 7500, hard: "sculpted", ratio: "8:1", rim: "strong", rimColor: "#f472b6", haze: "volumetric", gobo: false },
+  { name: "6. 黃金時刻逆光 (Golden Hour Backlit)", az: 135, el: 0, kelvin: 2400, hard: "soft", ratio: "2:1", rim: "strong", rimColor: "#fbbf24", haze: "volumetric", gobo: false },
+  { name: "7. 教父頂光壓迫感 (Godfather Overhead)", az: 0, el: 75, kelvin: 3200, hard: "hard", ratio: "16:1", rim: "subtle", rimColor: "#fbbf24", haze: "mist", gobo: false },
+  { name: "8. 蝴蝶光美妝棚拍 (Paramount Butterfly)", az: 0, el: 40, kelvin: 5600, hard: "soft", ratio: "2:1", rim: "subtle", rimColor: "#e2e8f0", haze: "clear", gobo: false },
+  { name: "9. 側逆光剪影懸疑 (Rim Silhouette)", az: 180, el: 0, kelvin: 7500, hard: "hard", ratio: "16:1", rim: "strong", rimColor: "#22d3ee", haze: "volumetric", gobo: false },
+  { name: "10. 銀翼殺手琥珀霧氣 (Blade Runner Amber)", az: -45, el: 40, kelvin: 2400, hard: "sculpted", ratio: "8:1", rim: "subtle", rimColor: "#fbbf24", haze: "volumetric", gobo: false },
+  { name: "11. 陰天漫射柔光 (Overcast Softbox)", az: -45, el: 40, kelvin: 5600, hard: "soft", ratio: "2:1", rim: "none", rimColor: "#e2e8f0", haze: "clear", gobo: false },
+  { name: "12. 燭光微光特寫 (Candlelight Intimacy)", az: -45, el: -25, kelvin: 2400, hard: "sculpted", ratio: "8:1", rim: "subtle", rimColor: "#fbbf24", haze: "mist", gobo: false },
+  { name: "13. 恐怖片底光 (Horror Under-Light)", az: 0, el: -25, kelvin: 7500, hard: "hard", ratio: "16:1", rim: "strong", rimColor: "#22d3ee", haze: "volumetric", gobo: false },
+  { name: "14. 藍調時刻孤獨感 (Blue Hour Solitude)", az: 45, el: 40, kelvin: 7500, hard: "soft", ratio: "4:1", rim: "strong", rimColor: "#22d3ee", haze: "mist", gobo: false },
+  { name: "15. 分割光雙重人格 (Split Chiaroscuro)", az: -90, el: 0, kelvin: 4500, hard: "hard", ratio: "16:1", rim: "subtle", rimColor: "#e2e8f0", haze: "clear", gobo: false },
+  { name: "16. 商業產品高調白 (High-Key Commercial)", az: -45, el: 40, kelvin: 5600, hard: "soft", ratio: "2:1", rim: "subtle", rimColor: "#e2e8f0", haze: "clear", gobo: false },
+  { name: "17. 沙丘沙漠烈日 (Dune Harsh Sun)", az: 90, el: 75, kelvin: 3200, hard: "hard", ratio: "8:1", rim: "strong", rimColor: "#fbbf24", haze: "volumetric", gobo: false },
+  { name: "18. 醫院冷白無影感 (Clinical Fluorescent)", az: 0, el: 75, kelvin: 7500, hard: "soft", ratio: "2:1", rim: "none", rimColor: "#e2e8f0", haze: "clear", gobo: false },
+  { name: "19. 舞台聚光燈 (Stage Spotlight)", az: 0, el: 75, kelvin: 4500, hard: "hard", ratio: "16:1", rim: "strong", rimColor: "#fbbf24", haze: "volumetric", gobo: false },
+  { name: "20. 賽博雨夜洋紅反光 (Neon Rain Magenta)", az: 45, el: 0, kelvin: 7500, hard: "sculpted", ratio: "8:1", rim: "strong", rimColor: "#f472b6", haze: "volumetric", gobo: false }
 ];
 
 const state = { ...PRESETS[0], model: 'minimax' };
 const els = {
   preset: document.getElementById('preset-select'),
-  az: document.getElementById('sl-az'),
-  el: document.getElementById('sl-el'),
-  key: document.getElementById('sl-key'),
-  kelvin: document.getElementById('sl-kelvin'),
-  hard: document.getElementById('sl-hard'),
-  fill: document.getElementById('sl-fill'),
-  rim: document.getElementById('sl-rim'),
+  az: document.getElementById('sel-az'),
+  el: document.getElementById('sel-el'),
+  kelvin: document.getElementById('sel-kelvin'),
+  hard: document.getElementById('sel-hard'),
+  ratio: document.getElementById('sel-ratio'),
+  rim: document.getElementById('sel-rim'),
   rimColor: document.getElementById('sel-rim-color'),
-  haze: document.getElementById('sl-haze'),
+  haze: document.getElementById('sel-haze'),
   gobo: document.getElementById('chk-gobo'),
   subject: document.getElementById('input-subject'),
   output: document.getElementById('prompt-output'),
@@ -266,6 +302,11 @@ PRESETS.forEach((p, idx) => {
   opt.textContent = p.name;
   els.preset.appendChild(opt);
 });
+
+const RATIO_FILL = { '2:1': 0.45, '4:1': 0.22, '8:1': 0.10, '16:1': 0.03 };
+const HARD_VAL = { soft: 15, sculpted: 50, hard: 92 };
+const RIM_VAL = { none: 0, subtle: 35, strong: 90 };
+const HAZE_VAL = { clear: 0, mist: 32, volumetric: 78 };
 
 function kelvinToRgb(k) {
   const t = k / 100;
@@ -292,22 +333,25 @@ function renderPreview() {
   const w = els.preview.width, h = els.preview.height;
   const [kr, kg, kb] = kelvinToRgb(state.kelvin);
   const [rr, rg, rb] = hexToRgb(state.rimColor);
+  const hazeNum = HAZE_VAL[state.haze] ?? 32;
+  const hardNum = HARD_VAL[state.hard] ?? 50;
+  const fillI = RATIO_FILL[state.ratio] ?? 0.22;
+  const rimI = (RIM_VAL[state.rim] ?? 90) / 100;
+  const keyI = Math.abs(state.az) === 180 ? 0.25 : 0.88;
 
   ctx.fillStyle = '#050811';
   ctx.fillRect(0, 0, w, h);
 
-  // Volumetric haze glow
-  if (state.haze > 0) {
+  if (hazeNum > 0) {
     const lx = w / 2 + Math.sin(state.az * Math.PI / 180) * 220;
     const ly = h / 2 - Math.sin(state.el * Math.PI / 180) * 160;
     const grad = ctx.createRadialGradient(lx, ly, 10, lx, ly, 360);
-    grad.addColorStop(0, `rgba(${kr},${kg},${kb},${(state.haze / 100) * 0.35})`);
+    grad.addColorStop(0, `rgba(${kr},${kg},${kb},${(hazeNum / 100) * 0.38})`);
     grad.addColorStop(1, 'rgba(5,8,17,0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
   }
 
-  // 3D Shaded Sphere + Bust Silhouette
   const cx = w / 2, cy = h / 2 + 10, rad = 92;
   const azRad = state.az * Math.PI / 180;
   const elRad = state.el * Math.PI / 180;
@@ -317,10 +361,7 @@ function renderPreview() {
 
   const imgData = ctx.getImageData(cx - rad, cy - rad, rad * 2, rad * 2);
   const d = imgData.data;
-  const keyI = state.key / 100;
-  const fillI = state.fill / 100;
-  const rimI = state.rim / 100;
-  const sharp = 1 + (state.hard / 100) * 3.5;
+  const sharp = 1 + (hardNum / 100) * 3.5;
 
   for (let y = 0; y < rad * 2; y++) {
     for (let x = 0; x < rad * 2; x++) {
@@ -344,7 +385,6 @@ function renderPreview() {
   }
   ctx.putImageData(imgData, cx - rad, cy - rad);
 
-  // 2.39:1 Cinema Letterbox Bars
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, w, 44);
   ctx.fillRect(0, h - 44, w, 44);
@@ -359,16 +399,12 @@ function renderRig() {
   ctx.fillStyle = '#070B14';
   ctx.fillRect(0, 0, w, h);
 
-  // Radar rings
   ctx.strokeStyle = 'rgba(148,163,184,0.16)';
   ctx.lineWidth = 1;
   [55, 105, 150].forEach(r => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
   });
 
-  // Subject & Camera
   ctx.fillStyle = '#E2E8F0';
   ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#94A3B8';
@@ -380,7 +416,6 @@ function renderRig() {
   ctx.fillRect(cx - 12, h - 38, 24, 16);
   ctx.fillText('CAMERA', cx, h - 10);
 
-  // Key Light Position
   const rad = state.az * Math.PI / 180;
   const kx = cx + Math.sin(rad) * 130;
   const ky = cy + Math.cos(rad) * 130;
@@ -392,53 +427,80 @@ function renderRig() {
   ctx.beginPath(); ctx.arc(kx, ky, 10, 0, Math.PI * 2); ctx.fill();
   ctx.fillText(`KEY ${state.az}°`, kx, ky - 14);
 
-  // Rim Light
-  ctx.fillStyle = state.rimColor;
-  ctx.beginPath(); ctx.arc(cx + 35, cy - 135, 8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillText('RIM', cx + 35, cy - 148);
+  if (state.rim !== 'none') {
+    ctx.fillStyle = state.rimColor;
+    ctx.beginPath(); ctx.arc(cx + 35, cy - 135, state.rim === 'strong' ? 9 : 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('RIM', cx + 35, cy - 148);
+  }
 }
 
+const AZ_PHRASES = {
+  '0': 'frontal key light illuminating the face evenly',
+  '-45': 'classic 45-degree Rembrandt key light from camera-left, signature triangle highlight on cheek',
+  '45': 'classic 45-degree Rembrandt key light from camera-right, signature triangle highlight on cheek',
+  '-90': 'dramatic 90-degree split side lighting from camera-left, half of the subject cast in deep shadow',
+  '90': 'dramatic 90-degree split side lighting from camera-right, half of the subject cast in deep shadow',
+  '-135': 'rear-left three-quarter kicker backlight carving out the cheekbone and shoulder',
+  '135': 'rear-right three-quarter kicker backlight carving out the cheekbone and shoulder',
+  '180': 'strong direct rear backlight creating a dramatic rim-lit silhouette'
+};
+
+const EL_PHRASES = {
+  '-25': 'eerie low-angle under-lighting from below casting upward shadows',
+  '0': 'eye-level horizontal key light',
+  '40': 'elevated high-angle key light sculpting facial contours',
+  '75': 'steep overhead top-down lighting casting deep eye-socket shadows'
+};
+
+const KELVIN_PHRASES = {
+  '2400': 'deep candlelit amber glow (2400K)',
+  '3200': 'warm golden tungsten light (3200K)',
+  '4500': 'balanced warm-neutral cinematic light (4500K)',
+  '5600': 'clean neutral daylight (5600K)',
+  '7500': 'icy steel-blue moonlight (7500K)'
+};
+
+const HARD_PHRASES = {
+  soft: 'ultra-soft diffused wrap-around lighting with gentle shadow falloff',
+  sculpted: 'sculpted cinematic lighting with balanced shadow transitions',
+  hard: 'harsh direct hard lighting casting razor-sharp dramatic shadows'
+};
+
+const RATIO_PHRASES = {
+  '2:1': 'high-key low-contrast 2:1 lighting with bright open shadows',
+  '4:1': 'balanced natural 4:1 cinematic contrast',
+  '8:1': 'dramatic high-contrast 8:1 chiaroscuro shadows',
+  '16:1': 'extreme low-key 16:1 film noir contrast with pitch-black shadows'
+};
+
+const HAZE_PHRASES = {
+  clear: '',
+  mist: ', subtle atmospheric haze softening background depth',
+  volumetric: ', thick volumetric fog with visible god rays slicing through the air'
+};
+
 function updatePrompt() {
-  const ratio = state.fill > 0 ? (state.key / state.fill).toFixed(1) : '16.0';
-  document.getElementById('badge-ratio').textContent = `光比 Key:Fill = ${ratio} : 1`;
-  document.getElementById('val-az').textContent = `${state.az}°`;
-  document.getElementById('val-el').textContent = `${state.el}°`;
-  document.getElementById('val-key').textContent = `${state.key}%`;
+  document.getElementById('badge-ratio').textContent = `光比 Key:Fill = ${state.ratio}`;
   document.getElementById('val-kelvin').textContent = `${state.kelvin}K`;
-  document.getElementById('val-hard').textContent = `${state.hard}%`;
-  document.getElementById('val-fill').textContent = `${state.fill}%`;
-  document.getElementById('val-rim').textContent = `${state.rim}%`;
-  document.getElementById('val-haze').textContent = `${state.haze}%`;
 
-  const tempDesc = state.kelvin < 3400 ? 'warm tungsten amber' : state.kelvin > 6200 ? 'cool icy blue' : 'neutral daylight';
-  const hardDesc = state.hard > 65 ? `hard crisp shadows (${state.hard}% hardness)` : state.hard < 30 ? `soft diffused wrap-around light (${state.hard}% hardness)` : `sculpted cinematic falloff (${state.hard}% hardness)`;
-
-  const az = state.az;
-  let azDesc = '';
-  if (Math.abs(az) <= 15) azDesc = `frontal key light (${az}°)`;
-  else if (az < -15 && az >= -60) azDesc = `three-quarter Rembrandt key light from camera-left (${az}°)`;
-  else if (az > 15 && az <= 60) azDesc = `three-quarter Rembrandt key light from camera-right (+${az}°)`;
-  else if (az < -60 && az >= -115) azDesc = `90-degree dramatic split side light from camera-left (${az}°)`;
-  else if (az > 60 && az <= 115) azDesc = `90-degree dramatic split side light from camera-right (+${az}°)`;
-  else if (az < -115 && az >= -155) azDesc = `rear-left kicker backlight (${az}°)`;
-  else if (az > 115 && az <= 155) azDesc = `rear-right kicker backlight (+${az}°)`;
-  else azDesc = `direct rear silhouette backlight (${az}°)`;
-
-  const el = state.el;
-  const elDesc = el < -10 ? `low-angle eerie under-lighting (${el}°)` : el <= 15 ? `eye-level horizontal angle (${el}°)` : el <= 55 ? `classic high-angle lighting (${el}°)` : `steep overhead top-down lighting (${el}°)`;
-
+  const azDesc = AZ_PHRASES[String(state.az)] || AZ_PHRASES['-45'];
+  const elDesc = EL_PHRASES[String(state.el)] || EL_PHRASES['40'];
+  const kDesc = KELVIN_PHRASES[String(state.kelvin)] || KELVIN_PHRASES['3200'];
+  const hardDesc = HARD_PHRASES[state.hard] || HARD_PHRASES.sculpted;
+  const ratioDesc = RATIO_PHRASES[state.ratio] || RATIO_PHRASES['4:1'];
   const rimNames = { '#22d3ee': 'cyan neon', '#f472b6': 'magenta neon', '#fbbf24': 'warm golden', '#e2e8f0': 'crisp white' };
-  const rimDesc = state.rim > 10 ? `, ${state.rim}% ${rimNames[state.rimColor] || 'cyan'} rim light separating subject from background` : ', no rim backlight';
-  const hazeDesc = state.haze > 15 ? `, ${state.haze}% atmospheric volumetric haze and light rays` : '';
+  const rimC = rimNames[state.rimColor] || 'cyan neon';
+  const rimDesc = state.rim === 'none' ? '' : state.rim === 'subtle' ? `, subtle ${rimC} rim light tracing the shoulder edge` : `, intense ${rimC} rim backlight separating the subject cleanly from the dark background`;
+  const hazeDesc = HAZE_PHRASES[state.haze] || '';
   const goboDesc = state.gobo ? ', dramatic venetian blind gobo shadow stripes' : '';
   const subj = els.subject.value.trim() || 'A cinematic portrait';
 
   const prompts = {
-    minimax: `${subj}, ${state.kelvin}K ${tempDesc} ${azDesc} at ${elDesc}, ${state.key}% key intensity with ${hardDesc}, ${state.fill}% fill (contrast ratio ${ratio}:1)${rimDesc}${hazeDesc}${goboDesc}, 35mm anamorphic cinema look.`,
-    seedance: `${subj}. Lighting setup: ${state.kelvin}K ${tempDesc} ${azDesc}, ${elDesc}, ${state.key}% key intensity, ${hardDesc}, ${state.fill}% soft fill (${ratio}:1 ratio)${rimDesc}${hazeDesc}${goboDesc}, realistic skin highlights.`,
-    kling: `${subj}, chiaroscuro ${ratio}:1 lighting, ${state.kelvin}K ${tempDesc} ${azDesc} at ${elDesc}, ${state.key}% key, ${state.fill}% fill, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 2.39:1 widescreen film color grading.`,
-    magi2: `${subj}, physically accurate three-point lighting, ${state.kelvin}K ${tempDesc} ${azDesc} (${elDesc}), ${state.key}% key vs ${state.fill}% fill (${ratio}:1), ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, rich ambient occlusion.`,
-    mjflux: `${subj}, cinematic three-point lighting, ${state.kelvin}K ${tempDesc} ${azDesc}, ${elDesc}, ${ratio}:1 contrast, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 35mm film grain, anamorphic lens --ar 21:9`
+    minimax: `${subj}, ${kDesc}, ${azDesc}, ${elDesc}, ${hardDesc}, ${ratioDesc}${rimDesc}${hazeDesc}${goboDesc}, 35mm anamorphic cinema look.`,
+    seedance: `${subj}. Lighting setup: ${kDesc}, ${azDesc}, ${elDesc}, ${hardDesc}, ${ratioDesc}${rimDesc}${hazeDesc}${goboDesc}, realistic skin highlights.`,
+    kling: `${subj}, ${ratioDesc}, ${kDesc}, ${azDesc}, ${elDesc}, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 2.39:1 widescreen film color grading.`,
+    magi2: `${subj}, physically accurate three-point lighting, ${kDesc}, ${azDesc}, ${elDesc}, ${hardDesc}, ${ratioDesc}${rimDesc}${hazeDesc}${goboDesc}, rich ambient occlusion.`,
+    mjflux: `${subj}, cinematic three-point lighting, ${kDesc}, ${azDesc}, ${elDesc}, ${hardDesc}, ${ratioDesc}${rimDesc}${hazeDesc}${goboDesc}, 35mm film grain, anamorphic lens --ar 21:9`
   };
   els.output.textContent = prompts[state.model];
 }
@@ -452,17 +514,16 @@ function syncAll() {
 els.preset.addEventListener('change', (e) => {
   const p = PRESETS[Number(e.target.value)];
   Object.assign(state, p);
-  els.az.value = p.az; els.el.value = p.el; els.key.value = p.key; els.kelvin.value = p.kelvin;
-  els.hard.value = p.hard; els.fill.value = p.fill; els.rim.value = p.rim; els.rimColor.value = p.rimColor;
+  els.az.value = String(p.az); els.el.value = String(p.el); els.kelvin.value = String(p.kelvin);
+  els.hard.value = p.hard; els.ratio.value = p.ratio; els.rim.value = p.rim; els.rimColor.value = p.rimColor;
   els.haze.value = p.haze; els.gobo.checked = p.gobo;
   document.getElementById('preset-badge').textContent = p.name.replace(/^\d+\.\s*/, '');
   syncAll();
 });
 
-[['az','az'],['el','el'],['key','key'],['kelvin','kelvin'],['hard','hard'],['fill','fill'],['rim','rim'],['haze','haze']].forEach(([elKey, stKey]) => {
-  els[elKey].addEventListener('input', (e) => { state[stKey] = Number(e.target.value); syncAll(); });
+[['az', Number], ['el', Number], ['kelvin', Number], ['hard', String], ['ratio', String], ['rim', String], ['rimColor', String], ['haze', String]].forEach(([k, cast]) => {
+  els[k].addEventListener('change', (e) => { state[k] = cast(e.target.value); syncAll(); });
 });
-els.rimColor.addEventListener('change', (e) => { state.rimColor = e.target.value; syncAll(); });
 els.gobo.addEventListener('change', (e) => { state.gobo = e.target.checked; syncAll(); });
 els.subject.addEventListener('input', updatePrompt);
 
@@ -476,8 +537,8 @@ document.querySelectorAll('#model-tabs button').forEach(btn => {
     state.model = btn.dataset.model;
     document.querySelectorAll('#model-tabs button').forEach(b => {
       b.className = b === btn
-        ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#07172D] text-white cursor-pointer'
-        : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#07172D] text-white cursor-pointer'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
     });
     updatePrompt();
   });
