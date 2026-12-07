@@ -411,20 +411,34 @@ function updatePrompt() {
   document.getElementById('val-haze').textContent = `${state.haze}%`;
 
   const tempDesc = state.kelvin < 3400 ? 'warm tungsten amber' : state.kelvin > 6200 ? 'cool icy blue' : 'neutral daylight';
-  const hardDesc = state.hard > 65 ? 'hard crisp shadows' : state.hard < 30 ? 'soft diffused wrap-around light' : 'sculpted cinematic falloff';
-  const sideDesc = state.az < -20 ? 'from camera-left' : state.az > 20 ? 'from camera-right' : 'frontal overhead';
+  const hardDesc = state.hard > 65 ? `hard crisp shadows (${state.hard}% hardness)` : state.hard < 30 ? `soft diffused wrap-around light (${state.hard}% hardness)` : `sculpted cinematic falloff (${state.hard}% hardness)`;
+
+  const az = state.az;
+  let azDesc = '';
+  if (Math.abs(az) <= 15) azDesc = `frontal key light (${az}°)`;
+  else if (az < -15 && az >= -60) azDesc = `three-quarter Rembrandt key light from camera-left (${az}°)`;
+  else if (az > 15 && az <= 60) azDesc = `three-quarter Rembrandt key light from camera-right (+${az}°)`;
+  else if (az < -60 && az >= -115) azDesc = `90-degree dramatic split side light from camera-left (${az}°)`;
+  else if (az > 60 && az <= 115) azDesc = `90-degree dramatic split side light from camera-right (+${az}°)`;
+  else if (az < -115 && az >= -155) azDesc = `rear-left kicker backlight (${az}°)`;
+  else if (az > 115 && az <= 155) azDesc = `rear-right kicker backlight (+${az}°)`;
+  else azDesc = `direct rear silhouette backlight (${az}°)`;
+
+  const el = state.el;
+  const elDesc = el < -10 ? `low-angle eerie under-lighting (${el}°)` : el <= 15 ? `eye-level horizontal angle (${el}°)` : el <= 55 ? `classic high-angle lighting (${el}°)` : `steep overhead top-down lighting (${el}°)`;
+
   const rimNames = { '#22d3ee': 'cyan neon', '#f472b6': 'magenta neon', '#fbbf24': 'warm golden', '#e2e8f0': 'crisp white' };
-  const rimDesc = state.rim > 20 ? `, strong ${rimNames[state.rimColor] || 'cyan'} rim light separating subject from background` : '';
-  const hazeDesc = state.haze > 40 ? ', atmospheric volumetric haze and light rays' : '';
+  const rimDesc = state.rim > 10 ? `, ${state.rim}% ${rimNames[state.rimColor] || 'cyan'} rim light separating subject from background` : ', no rim backlight';
+  const hazeDesc = state.haze > 15 ? `, ${state.haze}% atmospheric volumetric haze and light rays` : '';
   const goboDesc = state.gobo ? ', dramatic venetian blind gobo shadow stripes' : '';
   const subj = els.subject.value.trim() || 'A cinematic portrait';
 
   const prompts = {
-    minimax: `${subj}, ${tempDesc} key light ${sideDesc} at ${state.el}° elevation with ${hardDesc}, contrast ratio ${ratio}:1${rimDesc}${hazeDesc}${goboDesc}, 35mm anamorphic cinema look.`,
-    seedance: `${subj}. Lighting setup: ${tempDesc} key light (${state.kelvin}K) positioned ${sideDesc} with ${hardDesc}, subtle ${state.fill}% fill${rimDesc}${hazeDesc}${goboDesc}, realistic skin highlights.`,
-    kling: `${subj}, chiaroscuro ${ratio}:1 lighting, ${tempDesc} key light ${sideDesc}, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 2.39:1 widescreen film color grading.`,
-    magi2: `${subj}, physically accurate three-point lighting, ${state.kelvin}K ${tempDesc} key light ${sideDesc} (${state.el}°), ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, rich ambient occlusion.`,
-    mjflux: `${subj}, cinematic three-point lighting, ${tempDesc} key light ${sideDesc}, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 35mm film grain, anamorphic lens --ar 21:9`
+    minimax: `${subj}, ${state.kelvin}K ${tempDesc} ${azDesc} at ${elDesc}, ${state.key}% key intensity with ${hardDesc}, ${state.fill}% fill (contrast ratio ${ratio}:1)${rimDesc}${hazeDesc}${goboDesc}, 35mm anamorphic cinema look.`,
+    seedance: `${subj}. Lighting setup: ${state.kelvin}K ${tempDesc} ${azDesc}, ${elDesc}, ${state.key}% key intensity, ${hardDesc}, ${state.fill}% soft fill (${ratio}:1 ratio)${rimDesc}${hazeDesc}${goboDesc}, realistic skin highlights.`,
+    kling: `${subj}, chiaroscuro ${ratio}:1 lighting, ${state.kelvin}K ${tempDesc} ${azDesc} at ${elDesc}, ${state.key}% key, ${state.fill}% fill, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 2.39:1 widescreen film color grading.`,
+    magi2: `${subj}, physically accurate three-point lighting, ${state.kelvin}K ${tempDesc} ${azDesc} (${elDesc}), ${state.key}% key vs ${state.fill}% fill (${ratio}:1), ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, rich ambient occlusion.`,
+    mjflux: `${subj}, cinematic three-point lighting, ${state.kelvin}K ${tempDesc} ${azDesc}, ${elDesc}, ${ratio}:1 contrast, ${hardDesc}${rimDesc}${hazeDesc}${goboDesc}, 35mm film grain, anamorphic lens --ar 21:9`
   };
   els.output.textContent = prompts[state.model];
 }
